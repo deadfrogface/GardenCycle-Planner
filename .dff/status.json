@@ -1,0 +1,19 @@
+{
+  "project": "GardenCycle-Planner",
+  "stage": "Veröffentlicht",
+  "updated": "2026-11-27T09:06:00.000Z",
+  "now": "Version 1.0.0 ist fertig; gerade keine aktive Arbeit.",
+  "version": "1.0.0",
+  "next": [],
+  "blockers": [],
+  "tagline": "Garten- und Anbauplaner für Windows: Saison, Beete, Pflanzen, Fruchtfolge – offline.",
+  "color": "#6e8f5e",
+  "icon": "lucide:sprout",
+  "log": [
+    {
+      "date": "2026-11-27",
+      "summary": "Statusdatei für DFF Studios angelegt (Stand, nächste Schritte, Aussehen).",
+      "by": "Claude Code"
+    }
+  ]
+}
