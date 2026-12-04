@@ -1,0 +1,750 @@
+{
+ "fixture": {
+  "plants": [
+   {
+    "id": "p1",
+    "name": "Tomate",
+    "category": "Gemüse",
+    "vorkultur": true,
+    "keimdauer": 7,
+    "wachstumsdauer": 80,
+    "abstandPflanze": 50,
+    "abstandReihe": 60,
+    "erntezeitraum": 30,
+    "family": "Nachtschatten"
+   },
+   {
+    "id": "p2",
+    "name": "Radieschen",
+    "category": "Gemüse",
+    "vorkultur": false,
+    "keimdauer": 5,
+    "wachstumsdauer": 30,
+    "abstandPflanze": 5,
+    "abstandReihe": 10,
+    "erntezeitraum": 10
+   },
+   {
+    "id": "p3",
+    "name": "Basilikum",
+    "category": "Kräuter",
+    "vorkultur": true,
+    "keimdauer": 10,
+    "wachstumsdauer": 50,
+    "abstandPflanze": 20,
+    "abstandReihe": 20,
+    "erntezeitraum": 20,
+    "family": "Lippenblütler"
+   }
+  ],
+  "beds": [
+   {
+    "id": "b1",
+    "name": "Nord",
+    "length": 2,
+    "width": 1.2,
+    "type": "Freiland"
+   },
+   {
+    "id": "b2",
+    "name": "Süd",
+    "length": "3",
+    "width": "1",
+    "type": "Hochbeet"
+   }
+  ],
+  "planEntries": [
+   {
+    "id": "e1",
+    "plantId": "p1",
+    "bedId": "b1",
+    "pflanzdatum": "2026-04-15"
+   },
+   {
+    "id": "e2",
+    "plantId": "p2",
+    "bedId": "b2",
+    "pflanzdatum": "2026-03-01"
+   },
+   {
+    "id": "e3",
+    "plantId": "p3",
+    "bedId": "b1",
+    "pflanzdatum": "2026-05-20"
+   },
+   {
+    "id": "e4",
+    "plantId": "zz",
+    "bedId": "b1",
+    "pflanzdatum": "2026-05-20"
+   },
+   {
+    "id": "e5",
+    "plantId": "p2",
+    "bedId": "b1",
+    "pflanzdatum": "2026-12-20"
+   }
+  ],
+  "bedHistory": [
+   {
+    "bedId": "b1",
+    "plantId": "p1",
+    "family": "Nachtschatten",
+    "at": "2025-04-01"
+   },
+   {
+    "bedId": "b1",
+    "plantId": "p1",
+    "family": "Nachtschatten",
+    "at": "2024-04-01"
+   },
+   {
+    "bedId": "b2",
+    "plantId": "p2",
+    "family": "",
+    "at": "2025-03-01"
+   }
+  ]
+ },
+ "addDays": [
+  [
+   "2026-01-31",
+   1,
+   "2026-02-01"
+  ],
+  [
+   "2026-12-31",
+   1,
+   "2027-01-01"
+  ],
+  [
+   "2026-03-01",
+   -1,
+   "2026-02-28"
+  ],
+  [
+   "xx",
+   3,
+   null
+  ],
+  [
+   "2026-02-28",
+   365,
+   "2027-02-28"
+  ]
+ ],
+ "computeDates": [
+  {
+   "keimdatum": "2026-04-22",
+   "umpflanzdatum": "2026-04-22",
+   "erntestart": "2026-07-11",
+   "ernteende": "2026-08-10"
+  },
+  {
+   "keimdatum": "2026-03-06",
+   "umpflanzdatum": null,
+   "erntestart": "2026-03-30",
+   "ernteende": "2026-04-09"
+  },
+  {
+   "keimdatum": "2026-05-30",
+   "umpflanzdatum": "2026-05-30",
+   "erntestart": "2026-07-19",
+   "ernteende": "2026-08-08"
+  },
+  {},
+  {
+   "keimdatum": "2026-12-25",
+   "umpflanzdatum": null,
+   "erntestart": "2027-01-19",
+   "ernteende": "2027-01-29"
+  }
+ ],
+ "computeNoDate": [
+  {},
+  {}
+ ],
+ "warnings": [
+  [
+   "Gleiche Pflanze mehrfach hintereinander im selben Beet.",
+   "Gleiche Pflanzenfamilie zu oft hintereinander."
+  ],
+  [
+   "Gleiche Pflanze mehrfach hintereinander im selben Beet."
+  ],
+  [],
+  []
+ ],
+ "history": [
+  {
+   "bedId": "b1",
+   "plantId": "p1",
+   "family": "Nachtschatten",
+   "at": "2025-04-01"
+  },
+  {
+   "bedId": "b1",
+   "plantId": "p1",
+   "family": "Nachtschatten",
+   "at": "2024-04-01"
+  }
+ ],
+ "area": [
+  2.4,
+  3
+ ],
+ "occupied": [
+  0.345,
+  0.005000000000000001
+ ],
+ "events": [
+  {
+   "type": "Aussaat",
+   "date": "2026-03-06",
+   "plantName": "Radieschen",
+   "bedName": "Süd",
+   "plantId": "p2",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Erntebeginn",
+   "date": "2026-03-30",
+   "plantName": "Radieschen",
+   "bedName": "Süd",
+   "plantId": "p2",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Ernteende",
+   "date": "2026-04-09",
+   "plantName": "Radieschen",
+   "bedName": "Süd",
+   "plantId": "p2",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Aussaat",
+   "date": "2026-04-22",
+   "plantName": "Tomate",
+   "bedName": "Nord",
+   "plantId": "p1",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Umpflanzung",
+   "date": "2026-04-22",
+   "plantName": "Tomate",
+   "bedName": "Nord",
+   "plantId": "p1",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Aussaat",
+   "date": "2026-05-30",
+   "plantName": "Basilikum",
+   "bedName": "Nord",
+   "plantId": "p3",
+   "category": "Kräuter"
+  },
+  {
+   "type": "Umpflanzung",
+   "date": "2026-05-30",
+   "plantName": "Basilikum",
+   "bedName": "Nord",
+   "plantId": "p3",
+   "category": "Kräuter"
+  },
+  {
+   "type": "Erntebeginn",
+   "date": "2026-07-11",
+   "plantName": "Tomate",
+   "bedName": "Nord",
+   "plantId": "p1",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Erntebeginn",
+   "date": "2026-07-19",
+   "plantName": "Basilikum",
+   "bedName": "Nord",
+   "plantId": "p3",
+   "category": "Kräuter"
+  },
+  {
+   "type": "Ernteende",
+   "date": "2026-08-08",
+   "plantName": "Basilikum",
+   "bedName": "Nord",
+   "plantId": "p3",
+   "category": "Kräuter"
+  },
+  {
+   "type": "Ernteende",
+   "date": "2026-08-10",
+   "plantName": "Tomate",
+   "bedName": "Nord",
+   "plantId": "p1",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Aussaat",
+   "date": "2026-12-25",
+   "plantName": "Radieschen",
+   "bedName": "Nord",
+   "plantId": "p2",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Erntebeginn",
+   "date": "2027-01-19",
+   "plantName": "Radieschen",
+   "bedName": "Nord",
+   "plantId": "p2",
+   "category": "Gemüse"
+  },
+  {
+   "type": "Ernteende",
+   "date": "2027-01-29",
+   "plantName": "Radieschen",
+   "bedName": "Nord",
+   "plantId": "p2",
+   "category": "Gemüse"
+  }
+ ],
+ "filter": [
+  [
+   {
+    "type": "Aussaat",
+    "date": "2026-04-22",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Umpflanzung",
+    "date": "2026-04-22",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-07-11",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-08-10",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   }
+  ],
+  [
+   {
+    "type": "Aussaat",
+    "date": "2026-03-06",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-03-30",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-04-09",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   }
+  ],
+  [
+   {
+    "type": "Aussaat",
+    "date": "2026-05-30",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Umpflanzung",
+    "date": "2026-05-30",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-07-19",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-08-08",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   }
+  ],
+  [
+   {
+    "type": "Aussaat",
+    "date": "2026-03-06",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-03-30",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-04-09",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Aussaat",
+    "date": "2026-04-22",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Umpflanzung",
+    "date": "2026-04-22",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Aussaat",
+    "date": "2026-05-30",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Umpflanzung",
+    "date": "2026-05-30",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-07-11",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-07-19",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-08-08",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-08-10",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Aussaat",
+    "date": "2026-12-25",
+    "plantName": "Radieschen",
+    "bedName": "Nord",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2027-01-19",
+    "plantName": "Radieschen",
+    "bedName": "Nord",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2027-01-29",
+    "plantName": "Radieschen",
+    "bedName": "Nord",
+    "plantId": "p2",
+    "category": "Gemüse"
+   }
+  ],
+  [
+   {
+    "type": "Aussaat",
+    "date": "2026-03-06",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-03-30",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-04-09",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Aussaat",
+    "date": "2026-04-22",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Umpflanzung",
+    "date": "2026-04-22",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Aussaat",
+    "date": "2026-05-30",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Umpflanzung",
+    "date": "2026-05-30",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-07-11",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2026-07-19",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-08-08",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2026-08-10",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Aussaat",
+    "date": "2026-12-25",
+    "plantName": "Radieschen",
+    "bedName": "Nord",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Erntebeginn",
+    "date": "2027-01-19",
+    "plantName": "Radieschen",
+    "bedName": "Nord",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2027-01-29",
+    "plantName": "Radieschen",
+    "bedName": "Nord",
+    "plantId": "p2",
+    "category": "Gemüse"
+   }
+  ]
+ ],
+ "month": [
+  [
+   {
+    "type": "Ernteende",
+    "date": "2026-04-09",
+    "plantName": "Radieschen",
+    "bedName": "Süd",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Aussaat",
+    "date": "2026-04-22",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Umpflanzung",
+    "date": "2026-04-22",
+    "plantName": "Tomate",
+    "bedName": "Nord",
+    "plantId": "p1",
+    "category": "Gemüse"
+   }
+  ],
+  [
+   {
+    "type": "Aussaat",
+    "date": "2026-05-30",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   },
+   {
+    "type": "Umpflanzung",
+    "date": "2026-05-30",
+    "plantName": "Basilikum",
+    "bedName": "Nord",
+    "plantId": "p3",
+    "category": "Kräuter"
+   }
+  ],
+  [
+   {
+    "type": "Erntebeginn",
+    "date": "2027-01-19",
+    "plantName": "Radieschen",
+    "bedName": "Nord",
+    "plantId": "p2",
+    "category": "Gemüse"
+   },
+   {
+    "type": "Ernteende",
+    "date": "2027-01-29",
+    "plantName": "Radieschen",
+    "bedName": "Nord",
+    "plantId": "p2",
+    "category": "Gemüse"
+   }
+  ]
+ ],
+ "fmt": [
+  "15.04.2026",
+  "",
+  "",
+  "31.12.2026"
+ ],
+ "consts": {
+  "cat": [
+   "Gemüse",
+   "Obst",
+   "Kräuter",
+   "Blumen",
+   "Sonstige"
+  ],
+  "sais": [
+   "Frühjahr",
+   "Sommer",
+   "Herbst",
+   "Winter"
+  ],
+  "bed": [
+   "Freiland",
+   "Gewächshaus",
+   "Hochbeet"
+  ]
+ },
+ "seed": [
+  "p0-0:Tomate",
+  "p0-1:Gurke",
+  "p0-2:Karotte",
+  "p0-3:Salat",
+  "p0-4:Kartoffel"
+ ],
+ "seedCount": 83,
+ "getById": [
+  {
+   "id": "p2",
+   "name": "Radieschen",
+   "category": "Gemüse",
+   "vorkultur": false,
+   "keimdauer": 5,
+   "wachstumsdauer": 30,
+   "abstandPflanze": 5,
+   "abstandReihe": 10,
+   "erntezeitraum": 10
+  },
+  null
+ ]
+}
