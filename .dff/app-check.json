@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "kind": "software",
+  "at": "2026-12-04T09:00:39.722Z",
+  "stack": "JS · Electron",
+  "score": 63,
+  "auto": [
+    {
+      "id": "tests",
+      "label": "Automatische Tests, die in CI laufen (Testanzahl > 0)",
+      "state": "warn",
+      "detail": "3 Testdateien, nur lokal (npm test), nicht in CI"
+    },
+    {
+      "id": "secrets",
+      "label": "Keine Schlüssel, Keystores oder Zugangsdaten im Repo",
+      "state": "ok",
+      "detail": "nichts gefunden"
+    },
+    {
+      "id": "deps",
+      "label": "Abhängigkeiten fest gepinnt und auf Lücken geprüft",
+      "state": "warn",
+      "detail": "5 npm-Pakete mit ^/~ (jspdf@^2.5.2, @resvg/resvg-js@^2.6.2, electron@^28.0.0 … (5)); keine Lock-Datei; keine Prüfung auf bekannte Lücken in CI (npm audit / pip-audit / OSV-Scanner)"
+    },
+    {
+      "id": "electron",
+      "label": "Electron: contextIsolation, sandbox, kein nodeIntegration, CSP, Navigation gesperrt",
+      "state": "ok",
+      "detail": "1 Fenster geprüft"
+    },
+    {
+      "id": "cloudai",
+      "label": "Personenbezogene Inhalte gehen nicht an Cloud-KI",
+      "state": "ok",
+      "detail": "keine Cloud-KI-Aufrufe gefunden"
+    },
+    {
+      "id": "patterns",
+      "label": "Keine riskanten Muster (innerHTML mit Daten, eval, shell=True, TLS aus)",
+      "state": "warn",
+      "detail": "app.js (14× innerHTML) – innerHTML nur mit escapten Daten"
+    },
+    {
+      "id": "look",
+      "label": "Eigenes Design-System, kein Vibe-Code-Standardlook",
+      "state": "warn",
+      "detail": "keine zentralen Farb-/Design-Tokens"
+    },
+    {
+      "id": "prose",
+      "label": "Keine Floskeln in Oberfläche, Fehlermeldungen und Store-Text",
+      "state": "ok",
+      "detail": "keine Floskeln aus der Lint-Liste gefunden"
+    },
+    {
+      "id": "ci",
+      "label": "Kostenlose Sicherheits-Gates in CI (gitleaks, Semgrep, SBOM)",
+      "state": "warn",
+      "detail": "keine · fehlt: Geheimnisse, Code-Muster, SBOM"
+    },
+    {
+      "id": "docs",
+      "label": "SECURITY.md, Datenschutzerklärung und Changelog vorhanden",
+      "state": "bad",
+      "detail": "fehlt: SECURITY.md mit Meldeadresse (CRA), Datenschutzerklärung, Changelog"
+    },
+    {
+      "id": "rails",
+      "label": "Claude-Leitplanken: Deny-Regeln, CLAUDE.md mit Software-Check, ARCHITECTURE.md",
+      "state": "bad",
+      "detail": "fehlt: Deny-Regeln in .claude/settings.json, Software-Check-Baustein in CLAUDE.md"
+    },
+    {
+      "id": "size",
+      "label": "Keine Riesendateien (wartbar für eigene Bugfixes)",
+      "state": "ok",
+      "detail": "alle Code-Dateien unter 60 KB"
+    }
+  ]
+}
