@@ -1,11 +1,14 @@
 (function () {
   'use strict';
 
+  // Ansicht: spricht nur über die öffentlichen Einstiege der Systeme (siehe ARCHITECTURE.md)
   const Storage = window.GardenCycleStorage;
   const Plants = window.GardenCyclePlants;
   const Beds = window.GardenCycleBeds;
   const Planner = window.GardenCyclePlanner;
   const Calendar = window.GardenCycleCalendar;
+  const Overview = window.GardenCycleOverview;
+  const Data = window.GardenCycleData.createService(Storage);
 
   let state = { data: null, plants: [], beds: [] };
 
@@ -26,15 +29,11 @@
   }
 
   function loadData() {
-    return Storage.read().then((data) => {
-      state.data = data || { plants: [], beds: [], planEntries: [], bedHistory: [] };
-      return Plants.load(state.data).then((plants) => {
-        state.plants = plants;
-        return Beds.load(state.data).then((beds) => {
-          state.beds = beds;
-          return state;
-        });
-      });
+    return Data.load().then((loaded) => {
+      state.data = loaded.data;
+      state.plants = loaded.plants;
+      state.beds = loaded.beds;
+      return state;
     });
   }
 
@@ -48,26 +47,11 @@
 
   function renderDashboard() {
     const el = document.getElementById('view-dashboard');
-    const entries = state.data.planEntries || [];
-    const plants = state.plants;
-    const beds = state.beds;
     const today = new Date().toISOString().slice(0, 10);
-    const active = entries.filter((e) => {
-      const p = plants.find((x) => x.id === e.plantId);
-      if (!p) return false;
-      const d = Planner.computeDates(e, p);
-      return d.ernteende && d.ernteende >= today && (d.erntestart || '').localeCompare(today) <= 0;
-    });
-    const nextHarvest = [];
-    entries.forEach((e) => {
-      const p = plants.find((x) => x.id === e.plantId);
-      if (!p) return;
-      const d = Planner.computeDates(e, p);
-      if (d.erntestart && d.erntestart >= today) nextHarvest.push({ date: d.erntestart, name: p.name, bed: (beds.find((b) => b.id === e.bedId) || {}).name });
-    });
-    nextHarvest.sort((a, b) => a.date.localeCompare(b.date));
-    const bedIdsUsed = new Set(entries.map((e) => e.bedId));
-    const freeBeds = beds.filter((b) => !bedIdsUsed.has(b.id));
+    const sum = Overview.summarize(state.data, state.plants, state.beds, today);
+    const active = sum.active;
+    const nextHarvest = sum.nextHarvest;
+    const freeBeds = sum.freeBeds;
     el.innerHTML =
       '<div class="card"><h2>Dashboard</h2></div>' +
       '<div class="dashboard-grid">' +
@@ -79,14 +63,14 @@
     const ulHarvest = document.getElementById('dash-harvest');
     const ulFree = document.getElementById('dash-free');
     active.forEach((e) => {
-      const p = plants.find((x) => x.id === e.plantId);
-      const b = beds.find((x) => x.id === e.bedId);
+      const p = e.plant;
+      const b = e.bed;
       const li = document.createElement('li');
       li.textContent = (p && p.name) + ' – ' + (b && b.name);
       ulActive.appendChild(li);
     });
     if (active.length === 0) { const li = document.createElement('li'); li.textContent = 'Keine aktiven Kulturen.'; li.classList.add('empty-msg'); ulActive.appendChild(li); }
-    nextHarvest.slice(0, 10).forEach((h) => {
+    nextHarvest.forEach((h) => {
       const li = document.createElement('li');
       li.textContent = Calendar.formatDateDE(h.date) + ': ' + h.name + (h.bed ? ' (' + h.bed + ')' : '');
       ulHarvest.appendChild(li);
@@ -138,12 +122,12 @@
         saison: document.getElementById('plant-saison').value,
         family: document.getElementById('plant-family').value.trim() || undefined
       };
-      Plants.add(state.data, plant).then(() => loadData().then(() => { renderPlants(); document.getElementById('plant-name').value = ''; }));
+      Data.addPlant(state.data, plant).then(() => loadData().then(() => { renderPlants(); document.getElementById('plant-name').value = ''; }));
     };
     el.querySelectorAll('.del-plant').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (!confirm('Pflanze wirklich löschen?')) return;
-        Plants.remove(state.data, btn.dataset.id).then(() => loadData().then(() => renderPlants()));
+        Data.removePlant(state.data, btn.dataset.id).then(() => loadData().then(() => renderPlants()));
       });
     });
     el.querySelectorAll('.edit-plant').forEach((btn) => {
@@ -174,7 +158,7 @@
       ev.preventDefault();
       const name = document.getElementById('m-plant-name').value.trim();
       if (!name) return;
-      Plants.update(state.data, id, {
+      Data.updatePlant(state.data, id, {
         name,
         category: document.getElementById('m-plant-category').value,
         vorkultur: document.getElementById('m-plant-vorkultur').value === 'true',
@@ -215,7 +199,7 @@
       const name = document.getElementById('bed-name').value.trim();
       if (!name) { errEl.textContent = 'Name ist Pflicht.'; errEl.classList.remove('hidden'); return; }
       errEl.classList.add('hidden');
-      Beds.add(state.data, {
+      Data.addBed(state.data, {
         name,
         length: parseFloat(document.getElementById('bed-length').value) || 0,
         width: parseFloat(document.getElementById('bed-width').value) || 0,
@@ -225,7 +209,7 @@
     el.querySelectorAll('.del-bed').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (!confirm('Beet wirklich löschen? Planungen für dieses Beet entfallen.')) return;
-        Beds.remove(state.data, btn.dataset.id).then(() => loadData().then(() => renderBeds()));
+        Data.removeBed(state.data, btn.dataset.id).then(() => loadData().then(() => renderBeds()));
       });
     });
     el.querySelectorAll('.edit-bed').forEach((btn) => {
@@ -248,7 +232,7 @@
     overlay.querySelector('.btn-cancel').onclick = () => overlay.remove();
     overlay.querySelector('form').onsubmit = (ev) => {
       ev.preventDefault();
-      Beds.update(state.data, id, {
+      Data.updateBed(state.data, id, {
         name: document.getElementById('m-bed-name').value.trim(),
         length: parseFloat(document.getElementById('m-bed-length').value) || 0,
         width: parseFloat(document.getElementById('m-bed-width').value) || 0,
@@ -299,14 +283,14 @@
           warnEl.appendChild(box);
         });
       }
-      Planner.add(state.data, draft).then((entry) => {
-        if (plant) Planner.recordBedHistory(state.data, bedId, plantId, plant.family);
+      Data.addEntry(state.data, draft).then((entry) => {
+        if (plant) Data.recordBedHistory(state.data, bedId, plantId, plant.family);
         return loadData().then(() => { renderPlanner(); document.getElementById('plan-date').value = ''; });
       });
     };
     el.querySelectorAll('.del-plan').forEach((btn) => {
       btn.addEventListener('click', () => {
-        Planner.remove(state.data, btn.dataset.id).then(() => loadData().then(() => renderPlanner()));
+        Data.removeEntry(state.data, btn.dataset.id).then(() => loadData().then(() => renderPlanner()));
       });
     });
   }
@@ -334,24 +318,19 @@
       '<h3>Liste (nach Datum)</h3><table><thead><tr><th>Datum</th><th>Ereignis</th><th>Pflanze</th><th>Beet</th></tr></thead><tbody id="cal-list-tbody"></tbody></table></div>';
     function redraw() {
       const list = Calendar.filterEvents(events, (filter.plant || filter.bed || filter.category) ? filter : null);
-      document.getElementById('cal-month-label').textContent = year + ' – ' + ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][month - 1];
-      const monthEvents = Calendar.eventsForMonth(list, year, month);
-      const firstDay = new Date(year, month - 1, 1).getDay();
-      const daysInMonth = new Date(year, month, 0).getDate();
-      const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+      const g = Calendar.monthGrid(list, year, month);
+      document.getElementById('cal-month-label').textContent = g.label;
       const grid = document.getElementById('cal-month-grid');
-      const head = ['Mo','Di','Mi','Do','Fr','Sa','So'].map((h) => '<div class="day-head">' + h + '</div>').join('');
+      const head = g.weekdays.map((h) => '<div class="day-head">' + h + '</div>').join('');
       let cells = '';
-      for (let i = 0; i < startOffset; i++) cells += '<div class="day-cell"></div>';
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateStr = year + '-' + String(month).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-        const dayEv = monthEvents.filter((e) => e.date === dateStr);
-        cells += '<div class="day-cell"><div class="date-num">' + d + '</div>' + dayEv.map((e) => '<div class="event">' + esc(e.type) + ' ' + esc(e.plantName) + '</div>').join('') + '</div>';
-      }
+      for (let i = 0; i < g.startOffset; i++) cells += '<div class="day-cell"></div>';
+      g.days.forEach((day) => {
+        cells += '<div class="day-cell"><div class="date-num">' + day.day + '</div>' + day.events.map((e) => '<div class="event">' + esc(e.type) + ' ' + esc(e.plantName) + '</div>').join('') + '</div>';
+      });
       grid.innerHTML = head + cells;
       const tbody = document.getElementById('cal-list-tbody');
       tbody.innerHTML = '';
-      list.slice(0, 100).forEach((e) => {
+      list.slice(0, Calendar.LIST_LIMIT).forEach((e) => {
         const tr = document.createElement('tr');
         tr.innerHTML = '<td>' + Calendar.formatDateDE(e.date) + '</td><td>' + esc(e.type) + '</td><td>' + esc(e.plantName) + '</td><td>' + esc(e.bedName) + '</td>';
         tbody.appendChild(tr);
@@ -367,9 +346,7 @@
 
   function exportCSV() {
     const events = Calendar.buildEvents(state.data);
-    const headers = 'Datum;Ereignis;Pflanze;Beet;Kategorie';
-    const rows = events.map((e) => [e.date, e.type, e.plantName, e.bedName, e.category].map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';'));
-    const csv = '\uFEFF' + headers + '\n' + rows.join('\n');
+    const csv = Calendar.toCsv(events);
     Storage.saveFile(csv, 'gardencycle-export.csv').then((r) => { if (r.ok) alert('Gespeichert: ' + r.path); else if (!r.ok) alert('Speichern fehlgeschlagen.'); });
   }
 
@@ -385,8 +362,8 @@
     doc.text('GardenCycle Pro – Saisonübersicht', 14, 20);
     doc.setFontSize(10);
     let y = 28;
-    events.slice(0, 80).forEach((e) => {
-      doc.text(e.date + '  ' + e.type + '  ' + e.plantName + '  ' + e.bedName, 14, y);
+    Calendar.pdfLines(events).forEach((line) => {
+      doc.text(line, 14, y);
       y += 6;
     });
     const out = doc.output('datauristring');

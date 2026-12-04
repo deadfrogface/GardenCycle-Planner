@@ -1,18 +1,11 @@
-(function () {
+/* System „planung“ (Kern): Pflanzzyklen, Einträge, Fruchtfolge, rein (UMD). */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../shared'));
+  else root.GardenCyclePlanner = factory(root.GardenCycleShared);
+})(typeof self !== 'undefined' ? self : this, function (Shared) {
   'use strict';
 
-  const Storage = window.GardenCycleStorage;
-
-  function nextId() {
-    return 'e' + Date.now() + '-' + Math.round(Math.random() * 9999);
-  }
-
-  function addDays(isoStr, days) {
-    const d = new Date(isoStr);
-    if (isNaN(d.getTime())) return null;
-    d.setDate(d.getDate() + days);
-    return d.toISOString().slice(0, 10);
-  }
+  const addDays = Shared.addDays;
 
   function computeDates(entry, plant) {
     if (!plant || !entry.pflanzdatum) return {};
@@ -28,29 +21,16 @@
     return { keimdatum: keim, umpflanzdatum: umpflanz, erntestart, ernteende };
   }
 
-  function add(data, entry) {
-    const e = { id: nextId(), plantId: entry.plantId, bedId: entry.bedId, pflanzdatum: entry.pflanzdatum };
-    data.planEntries = data.planEntries || [];
-    data.planEntries.push(e);
-    return Storage.write(data).then(() => e);
+  function createEntry(entry) {
+    return { id: Shared.nextId('e'), plantId: entry.plantId, bedId: entry.bedId, pflanzdatum: entry.pflanzdatum };
   }
 
-  function update(data, id, updates) {
-    const idx = (data.planEntries || []).findIndex((e) => e.id === id);
-    if (idx === -1) return Promise.resolve(null);
-    data.planEntries[idx] = { ...data.planEntries[idx], ...updates };
-    return Storage.write(data).then(() => data.planEntries[idx]);
+  function removeByBed(planEntries, bedId) {
+    return (planEntries || []).filter((e) => e.bedId !== bedId);
   }
 
-  function remove(data, id) {
-    data.planEntries = (data.planEntries || []).filter((e) => e.id !== id);
-    return Storage.write(data);
-  }
-
-  function recordBedHistory(data, bedId, plantId, plantFamily) {
-    data.bedHistory = data.bedHistory || [];
-    data.bedHistory.push({ bedId, plantId, family: plantFamily, at: new Date().toISOString().slice(0, 10) });
-    return Storage.write(data);
+  function createHistoryRecord(bedId, plantId, plantFamily, now) {
+    return { bedId, plantId, family: plantFamily, at: (now || new Date()).toISOString().slice(0, 10) };
   }
 
   function getHistoryForBed(bedHistory, bedId) {
@@ -69,14 +49,15 @@
     return warnings;
   }
 
-  window.GardenCyclePlanner = {
-    add,
-    update,
-    remove,
+  return {
     computeDates,
-    recordBedHistory,
+    createEntry,
+    removeByBed,
+    createHistoryRecord,
     getHistoryForBed,
     cropRotationWarnings,
-    addDays
+    addDays,
+    update: Shared.updateById,
+    remove: Shared.removeById
   };
-})();
+});
