@@ -17,10 +17,15 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      sandbox: true,
       devTools: isDev
     },
     show: false
   });
+
+  // Navigation und neue Fenster sperren: die App zeigt nur ihre eigene Seite
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 
   win.loadFile('index.html');
   win.once('ready-to-show', () => win.show());
